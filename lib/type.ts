@@ -9,4 +9,5 @@ export interface MovieData {
   runtime: number;
   type: string;
   directors: readonly string[];
+  released: string;
 }
