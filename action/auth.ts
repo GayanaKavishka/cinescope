@@ -18,7 +18,55 @@ export async function loginUser(
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
 
-    console.log("email & password :::: ", email, password);
+    //console.log("email & password :::: ", email, password);
+
+    if (!email || email === "") {
+      return {
+        message: null,
+        errors: {
+          email: ["Email is required."],
+        },
+      };
+    }
+
+    if (!password || password === "") {
+      return {
+        message: null,
+        errors: {
+          password: ["Password is required."],
+        },
+      };
+    }
+
+    try{
+      const response = await auth.api.signInEmail({
+        body: {
+          email,
+          password,
+          rememberMe: true,
+        },
+      });
+
+      console.log("Login response :::: ", response);
+    }catch(error){
+      if(error instanceof Error){
+        return{
+          message: "Login failed",
+          success: false,
+          errors:{
+            general:[error.message]
+          }
+        }
+      }
+      return {
+        message: "Login failed",
+        success: false,
+        errors: {
+          general: ["An error occurred during login. Please try again."],
+        },
+      };
+
+    }
 
     return {
       message: "",

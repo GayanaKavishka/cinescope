@@ -162,6 +162,9 @@ export function RegisterForm({
               </Field>
 
               <Field>
+                <FieldError className="text-red-500 text-xs ml-1">
+                  {state.errors?.general?.[0]}
+                </FieldError>
                 <Button 
                 className ="cursor-pointer" 
                 size="lg" 
