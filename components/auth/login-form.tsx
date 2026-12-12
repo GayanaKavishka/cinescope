@@ -45,7 +45,7 @@ export function LoginForm({
 
   useEffect(() => {
     if (state.success) {
-      router.push("/");
+      router.push("/dashboard");
     } else {
       console.log("Login state:", state);
     }

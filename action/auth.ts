@@ -81,11 +81,7 @@ export async function loginUser(
     errors: {},
   };
 
-  try {
-    //
-  } catch {
-    //
-  }
+ 
 }
 
 
