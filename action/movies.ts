@@ -2,6 +2,9 @@
 
 import { error } from "console";
 import { MovieActionRespones } from "@/action/type";
+import { db } from "@/db";
+import { success } from "better-auth";
+
 
 export async function getMovies() {
     try{
@@ -21,5 +24,33 @@ export async function getMovies() {
     }catch(error){
         console.log("Error fetching movies:",error);
         return []
+    }
+}
+
+export async function searchMovie() {
+    try{
+        const movies = await db.collection("movies").find().limit(50).toArray();
+
+        if(movies && movies.length >0){
+            return{
+                success: true,
+                message: `Found ${movies.length} movies from database query`,
+                data: movies
+            }
+        }else{
+            return{
+                success: false,
+                message: "No movies found for search query",
+                data: [],
+            }
+        }
+       
+    }catch(error){
+        console.log("Error searching movies:",error);
+        return{
+            success: false,
+            message: " An error occure while searching movies ",
+            data: [],
+        }
     }
 }
